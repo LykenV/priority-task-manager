@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# User data
+*.json.backup
+task_manager_data.json
+.task_manager_data.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+create_icon.py
+
+# Backups
+*.backup
+*.bak
+*~

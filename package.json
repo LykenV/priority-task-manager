@@ -1,0 +1,59 @@
+{
+  "name": "priority-task-manager",
+  "version": "1.0.0",
+  "description": "A desktop task manager with priority lists, dependencies, milestones, and smart notifications",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --linux AppImage",
+    "build-all": "electron-builder --linux AppImage --linux deb",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": [
+    "task-manager",
+    "productivity",
+    "desktop-app",
+    "electron",
+    "milestones",
+    "progress-tracking"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.prioritytaskmanager.app",
+    "productName": "Priority Task Manager",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!**/*.md",
+      "!dist/**/*",
+      "!node_modules/**/*"
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ],
+      "category": "Utility",
+      "icon": "icon.png",
+      "desktop": {
+        "Name": "Priority Task Manager",
+        "Comment": "Manage tasks with priorities, dependencies, and milestones",
+        "Categories": "Utility;Office;ProjectManagement;",
+        "Keywords": "task;todo;productivity;milestone;"
+      }
+    }
+  }
+}

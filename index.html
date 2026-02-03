@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priority Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header with gradient -->
+    <header class="app-header">
+        <div class="gradient-bar"></div>
+        <div class="header-content">
+            <h1 class="main-title">PRIORITY TASK MANAGER</h1>
+            <p class="subtitle">Organize • Prioritize • Conquer</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="openAddTaskModal()">
+                    <span class="icon">➕</span> NEW TASK
+                </button>
+                <button class="btn-primary" onclick="openAddMilestoneModal()">
+                    <span class="icon">🎯</span> NEW MILESTONE
+                </button>
+                <button class="btn-primary" onclick="deleteSelectedTask()">
+                    <span class="icon">🗑️</span> DELETE
+                </button>
+                <button class="btn-primary" onclick="refreshTasks()">
+                    <span class="icon">🔄</span> REFRESH
+                </button>
+            </div>
+            <div class="stats-display">
+                <span id="stats-text">Total: 0 | Available: 0 | Blocked: 0 | Done: 0</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('available')">
+                📋 AVAILABLE
+            </button>
+            <button class="tab-button" onclick="switchTab('blocked')">
+                🔒 BLOCKED
+            </button>
+            <button class="tab-button" onclick="switchTab('completed')">
+                ✓ COMPLETED
+            </button>
+            <button class="tab-button" onclick="switchTab('milestones')">
+                🎯 MILESTONES
+            </button>
+        </div>
+
+        <!-- Task Lists -->
+        <div class="task-container">
+            <div id="available-tasks" class="task-list active">
+                <div class="task-list-header">
+                    <span class="col-status">STATUS</span>
+                    <span class="col-priority">PRIORITY</span>
+                    <span class="col-title">TASK</span>
+                    <span class="col-deadline">DEADLINE</span>
+                    <span class="col-deps">DEPENDENCIES</span>
+                </div>
+                <div id="available-content" class="task-list-content"></div>
+            </div>
+
+            <div id="blocked-tasks" class="task-list">
+                <div class="task-list-header">
+                    <span class="col-status">STATUS</span>
+                    <span class="col-priority">PRIORITY</span>
+                    <span class="col-title">TASK</span>
+                    <span class="col-deadline">DEADLINE</span>
+                    <span class="col-deps">DEPENDENCIES</span>
+                </div>
+                <div id="blocked-content" class="task-list-content"></div>
+            </div>
+
+            <div id="completed-tasks" class="task-list">
+                <div class="task-list-header">
+                    <span class="col-status">STATUS</span>
+                    <span class="col-priority">PRIORITY</span>
+                    <span class="col-title">TASK</span>
+                    <span class="col-deadline">DEADLINE</span>
+                    <span class="col-deps">DEPENDENCIES</span>
+                </div>
+                <div id="completed-content" class="task-list-content"></div>
+            </div>
+
+            <div id="milestones-tasks" class="task-list">
+                <div id="milestones-content" class="milestones-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Task Modal -->
+    <div id="add-task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>CREATE NEW TASK</h2>
+                <button class="close-btn" onclick="closeAddTaskModal()">✖</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Task Title:</label>
+                    <input type="text" id="task-title" placeholder="Enter task title..." />
+                </div>
+                
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea id="task-description" rows="4" placeholder="Enter task description..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Priority:</label>
+                        <select id="task-priority">
+                            <option value="High">High</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Deadline:</label>
+                        <input type="datetime-local" id="task-deadline" />
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Dependencies (tasks that must be completed first):</label>
+                    <div id="dependencies-list" class="dependencies-list"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Milestone (optional):</label>
+                    <select id="task-milestone">
+                        <option value="">None</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Task Steps (for multi-step tasks):</label>
+                    <div id="steps-container" class="steps-container">
+                        <div id="steps-list"></div>
+                        <button type="button" class="btn-secondary" onclick="addTaskStep()">+ Add Step</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="saveTask()">💾 SAVE TASK</button>
+                <button class="btn-secondary" onclick="closeAddTaskModal()">✖ CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Milestone Modal -->
+    <div id="add-milestone-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>CREATE NEW MILESTONE</h2>
+                <button class="close-btn" onclick="closeAddMilestoneModal()">✖</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Milestone Title:</label>
+                    <input type="text" id="milestone-title" placeholder="Enter milestone title..." />
+                </div>
+                
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea id="milestone-description" rows="3" placeholder="Enter milestone description..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Target Date:</label>
+                        <input type="date" id="milestone-target-date" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Color:</label>
+                        <input type="color" id="milestone-color" value="#8b0000" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="saveMilestone()">💾 SAVE MILESTONE</button>
+                <button class="btn-secondary" onclick="closeAddMilestoneModal()">✖ CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
