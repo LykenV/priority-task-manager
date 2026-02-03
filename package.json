@@ -7,6 +7,8 @@
     "start": "electron .",
     "build": "electron-builder --linux AppImage",
     "build-all": "electron-builder --linux AppImage --linux deb",
+    "build-windows": "electron-builder --win nsis",
+    "build-all-platforms": "electron-builder --linux AppImage --win nsis",
     "pack": "electron-builder --dir"
   },
   "keywords": [
@@ -25,7 +27,7 @@
   },
   "build": {
     "appId": "com.prioritytaskmanager.app",
-    "productName": "Priority Task Manager",
+    "productName": "PriorityTaskManager",
     "directories": {
       "output": "dist"
     },
@@ -54,6 +56,27 @@
         "Categories": "Utility;Office;ProjectManagement;",
         "Keywords": "task;todo;productivity;milestone;"
       }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "${productName}-${version}-Setup.${ext}",
+      "publisherName": "LykenV"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Priority Task Manager",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "license": "LICENSE"
     }
   }
 }
